@@ -3,72 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conheça o Achados de Mesa Content Studio e o piloto de integração com o TikTok Shop Brasil para criadores afiliados.">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="description" content="Conheça o Achados de Mesa Content Studio, o estúdio local de produção de vídeos para afiliados, e seu piloto para o TikTok Shop Brasil.">
   <title>Achados de Mesa Content Studio</title>
   <style>
-    :root { color-scheme: light; --paper: #f5f1e8; --ink: #2c251f; --ink-soft: #54483e; --rust: #78462e; --line: #d5c9b8; --card: #fffcf6; }
+    :root {
+      color-scheme: light; --paper: #f7f3eb; --ink: #291e17; --muted: #594a3f;
+      --rust: #884022; --line: #d8ccbd; --olive: #252e25; --on-dark: #f6f0e5;
+      --serif: Georgia, serif; --sans: system-ui, -apple-system, sans-serif;
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
-    header, main, footer { width: min(100% - 2.5rem, 65rem); margin-inline: auto; }
-    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
-    header strong { color: var(--rust); }
-    nav { display: flex; gap: 1rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; }
     a { color: inherit; text-underline-offset: .22em; }
-    a:hover { color: var(--rust); }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 400; line-height: 1.07; }
-    h1 { max-width: 12ch; font-size: clamp(2.9rem, 8vw, 6.4rem); letter-spacing: -.055em; }
-    h2 { font-size: clamp(1.95rem, 4vw, 3.45rem); letter-spacing: -.035em; }
-    p { margin: 0; }
-    .hero { padding-block: clamp(2.75rem, 8vw, 6rem); }
-    .hero p { max-width: 55ch; margin-top: 1rem; color: var(--ink-soft); font-size: clamp(1.05rem, 2vw, 1.25rem); }
-    .flow { padding-top: 1.6rem; border-top: 1px solid var(--line); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
-    .steps article { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; }
-    h3 { font-size: 1.08rem; line-height: 1.3; margin: 0 0 .5rem; }
-    .steps p { color: var(--ink-soft); }
-    .pilot { margin-block: 2.25rem; padding: clamp(1.25rem, 5vw, 3rem); border-radius: 1rem; background: #422b22; color: #fff8ef; }
-    .pilot p { max-width: 67ch; margin-top: .85rem; }
-    footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; color: var(--ink-soft); }
-    @media (max-width: 42rem) { .steps { grid-template-columns: 1fr; } }
+    .wrap { width: min(calc(100% - 4rem), 72rem); margin-inline: auto; }
+    .skip { position: fixed; z-index: 2; top: .5rem; left: .5rem; padding: .65rem 1rem; background: var(--paper); transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .masthead { min-height: 5.2rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; font: 400 1.38rem/1 var(--serif); text-decoration: none; white-space: nowrap; }
+    .mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--rust); color: white; font: italic 1.15rem/1 var(--serif); }
+    .site-nav { display: flex; flex-wrap: wrap; gap: .15rem 1.2rem; font-size: .92rem; }
+    .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; }
+    .site-nav a:hover, .text-link:hover { color: var(--rust); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.25rem, 7vw, 7rem); }
+    .eyebrow { color: var(--rust); font-size: .78rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { font-size: clamp(3.45rem, 7vw, 6.5rem); letter-spacing: -.065em; margin-block: .78rem 1.15rem; }
+    .hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: clamp(1.04rem, 1.75vw, 1.18rem); max-width: 40ch; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: 1.65rem; }
+    .button { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.9rem; padding: .55rem 1.1rem; background: var(--rust); color: white; border-radius: .35rem; font-weight: 650; text-decoration: none; }
+    .button:hover { background: #70341c; }
+    .button:focus-visible { outline-color: var(--rust); }
+    .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+    .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 52%; border-radius: .6rem; }
+    .workflow { border-top: 1px solid var(--line); padding-block: clamp(2.2rem, 4.5vw, 4rem) clamp(2.8rem, 7vw, 5.5rem); }
+    h2 { font-size: clamp(2.35rem, 5.2vw, 4.3rem); letter-spacing: -.055em; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.65rem 0 0; padding: 0; list-style: none; }
+    .steps li { border-top: 2px solid var(--rust); padding: 1.05rem 1.4rem .25rem 0; }
+    .steps li + li { padding-left: 1.4rem; border-left: 1px solid var(--line); }
+    .steps h3, .pilot h3 { font-size: clamp(1.38rem, 2.35vw, 1.8rem); margin-bottom: .45rem; }
+    .steps p { color: var(--muted); max-width: 38ch; }
+    .pilot { background: var(--olive); color: var(--on-dark); }
+    .pilot-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 1.5rem clamp(2rem, 7vw, 6rem); padding-block: clamp(2.65rem, 6vw, 5rem); }
+    .pilot .eyebrow { color: #e5bd8e; margin-bottom: .75rem; }
+    .pilot-details { display: grid; gap: 1.1rem; }
+    .pilot-details > div { border-top: 1px solid #728070; padding-top: .85rem; }
+    .pilot-details p { color: #e1e4db; }
+    .pilot-details > p { color: #ead4b8; font-size: .93rem; }
+    .footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 2rem; padding-block: 1.6rem; }
+    .footer p { font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+    .footer strong { color: var(--ink); }
+    @media (max-width: 52rem) {
+      .wrap { width: min(calc(100% - 2.5rem), 72rem); }
+      .hero { gap: 1.5rem; }
+      h1 { font-size: clamp(3rem, 7.2vw, 4.75rem); }
+    }
+    @media (max-width: 40rem) {
+      .masthead { flex-wrap: wrap; gap: .3rem 1rem; padding-block: .65rem .35rem; }
+      .hero, .pilot-grid, .steps { grid-template-columns: 1fr; }
+      .hero { padding-block: 2.45rem 2.75rem; }
+      .hero-photo img { aspect-ratio: 4 / 3; }
+      .steps li, .steps li + li { border-left: 0; padding: .95rem 0; }
+      .steps li + li { border-top: 1px solid var(--line); }
+      .pilot-grid { gap: 1.1rem; }
+    }
   </style>
 </head>
-<body>
-  <header>
-    <strong>Achados de Mesa</strong>
-    <nav aria-label="Nesta página">
-      <a href="#studio">O Studio</a>
-      <a href="#tiktok-shop">TikTok Shop</a>
-    </nav>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">A</span>Achados de Mesa</a>
+      <nav class="site-nav" aria-label="Nesta página">
+        <a href="#studio">Como funciona</a>
+        <a href="#tiktok-shop">Piloto TikTok Shop</a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="hero" aria-labelledby="titulo">
-      <h1 id="titulo">Achados de Mesa Content Studio</h1>
-      <p>Um estúdio local para criadores e afiliados brasileiros organizarem ofertas e produzirem vídeos curtos em português.</p>
-    </section>
-    <section class="flow" id="studio" aria-labelledby="fluxo">
-      <h2 id="fluxo">Da oferta ao vídeo</h2>
-      <div class="steps">
-        <article>
-          <h3>Encontrar e organizar</h3>
-          <p>O Studio pesquisa ofertas pela API oficial de afiliados da Shopee e reúne os produtos selecionados em um catálogo de trabalho.</p>
-        </article>
-        <article>
-          <h3>Criar e revisar</h3>
-          <p>Cada projeto reúne roteiro, mídias, prévia vertical e exportações em MP4 com opções de narração e legendas.</p>
-        </article>
-        <article>
-          <h3>Registrar a publicação</h3>
-          <p>O histórico guarda as versões exportadas e permite registrar qual vídeo foi publicado, em qual canal e em que data.</p>
-        </article>
+  <main id="conteudo" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">Achados de Mesa Content Studio</p>
+        <h1 id="titulo">Da oferta ao vídeo.</h1>
+        <p>Organize produtos, prepare roteiros e produza vídeos curtos em português. Um estúdio local para criadores e afiliados brasileiros acompanharem cada etapa.</p>
+        <div class="actions">
+          <a class="button" href="#studio">Ver como funciona <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#tiktok-shop">Conhecer o piloto</a>
+        </div>
       </div>
+      <figure class="hero-photo">
+        <img src="estudio-editorial.webp" width="1440" height="960" alt="Celular em um tripé enquadrando uma xícara de cerâmica para um vídeo de produto." fetchpriority="high">
+      </figure>
+    </section>
+    <section class="wrap workflow" id="studio" aria-labelledby="fluxo">
+      <h2 id="fluxo">Como o Studio funciona</h2>
+      <ol class="steps" role="list">
+        <li><h3>Encontre a oferta</h3><p>Pesquise pela API oficial de afiliados da Shopee e salve os produtos selecionados no catálogo de trabalho.</p></li>
+        <li><h3>Produza o vídeo</h3><p>Reúna roteiro, mídia e prévia no projeto. Exporte um MP4 vertical com opções de narração e legendas.</p></li>
+        <li><h3>Registre a publicação</h3><p>Compare versões no histórico e registre qual vídeo foi publicado, em qual canal e em que data.</p></li>
+      </ol>
     </section>
     <section class="pilot" id="tiktok-shop" aria-labelledby="piloto">
-      <h2 id="piloto">Piloto do TikTok Shop Brasil</h2>
-      <p>A integração está em preparação. O primeiro teste usa a API oficial de Criador, com autorização da própria conta de afiliado, para pesquisar produtos em colaboração aberta por palavra-chave.</p>
-      <p>A proposta é consultar preço, comissão e outros dados disponíveis da oferta e salvar os produtos escolhidos no catálogo do Studio. A consulta com uma conta brasileira ainda será homologada.</p>
+      <div class="wrap pilot-grid">
+        <div>
+          <p class="eyebrow">Integração em preparação</p>
+          <h2 id="piloto">Piloto do TikTok Shop Brasil</h2>
+        </div>
+        <div class="pilot-details">
+          <div><h3>Pesquisa com a conta do criador</h3><p>O piloto prevê que o afiliado autorize a própria conta para pesquisar, por palavra-chave, produtos em colaboração aberta pela API oficial do TikTok Shop.</p></div>
+          <div><h3>Da busca ao catálogo</h3><p>A proposta é consultar, quando disponíveis, dados como preço e comissão, e salvar os produtos escolhidos no catálogo do Studio.</p></div>
+          <p>A busca com uma conta brasileira ainda precisa ser validada.</p>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><p>Achados de Mesa Content Studio</p><p>Razão social <strong>59.906.014 PAULO RUSZEL DA LUZ SANTOS</strong></p></footer>
+  <footer class="wrap footer">
+    <p>Achados de Mesa Content Studio</p>
+    <p>Razão social <strong>59.906.014 PAULO RUSZEL DA LUZ SANTOS</strong></p>
+  </footer>
 </body>
 </html>
