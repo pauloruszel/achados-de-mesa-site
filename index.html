@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o Achados de Mesa Content Studio e o piloto de integração com o TikTok Shop Brasil para criadores afiliados.">
+  <title>Achados de Mesa Content Studio</title>
+  <style>
+    :root { color-scheme: light; --paper: #f5f1e8; --ink: #2c251f; --ink-soft: #54483e; --rust: #78462e; --line: #d5c9b8; --card: #fffcf6; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    header, main, footer { width: min(100% - 2.5rem, 65rem); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+    header strong { color: var(--rust); }
+    nav { display: flex; gap: 1rem; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:hover { color: var(--rust); }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 400; line-height: 1.07; }
+    h1 { max-width: 12ch; font-size: clamp(2.9rem, 8vw, 6.4rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.95rem, 4vw, 3.45rem); letter-spacing: -.035em; }
+    p { margin: 0; }
+    .hero { padding-block: clamp(2.75rem, 8vw, 6rem); }
+    .hero p { max-width: 55ch; margin-top: 1rem; color: var(--ink-soft); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .flow { padding-top: 1.6rem; border-top: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+    .steps article { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; }
+    h3 { font-size: 1.08rem; line-height: 1.3; margin: 0 0 .5rem; }
+    .steps p { color: var(--ink-soft); }
+    .pilot { margin-block: 2.25rem; padding: clamp(1.25rem, 5vw, 3rem); border-radius: 1rem; background: #422b22; color: #fff8ef; }
+    .pilot p { max-width: 67ch; margin-top: .85rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.2rem 2rem; color: var(--ink-soft); }
+    @media (max-width: 42rem) { .steps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Achados de Mesa</strong>
+    <nav aria-label="Nesta página">
+      <a href="#studio">O Studio</a>
+      <a href="#tiktok-shop">TikTok Shop</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <h1 id="titulo">Achados de Mesa Content Studio</h1>
+      <p>Um estúdio local para criadores e afiliados brasileiros organizarem ofertas e produzirem vídeos curtos em português.</p>
+    </section>
+    <section class="flow" id="studio" aria-labelledby="fluxo">
+      <h2 id="fluxo">Da oferta ao vídeo</h2>
+      <div class="steps">
+        <article>
+          <h3>Encontrar e organizar</h3>
+          <p>O Studio pesquisa ofertas pela API oficial de afiliados da Shopee e reúne os produtos selecionados em um catálogo de trabalho.</p>
+        </article>
+        <article>
+          <h3>Criar e revisar</h3>
+          <p>Cada projeto reúne roteiro, mídias, prévia vertical e exportações em MP4 com opções de narração e legendas.</p>
+        </article>
+        <article>
+          <h3>Registrar a publicação</h3>
+          <p>O histórico guarda as versões exportadas e permite registrar qual vídeo foi publicado, em qual canal e em que data.</p>
+        </article>
+      </div>
+    </section>
+    <section class="pilot" id="tiktok-shop" aria-labelledby="piloto">
+      <h2 id="piloto">Piloto do TikTok Shop Brasil</h2>
+      <p>A integração está em preparação. O primeiro teste usa a API oficial de Criador, com autorização da própria conta de afiliado, para pesquisar produtos em colaboração aberta por palavra-chave.</p>
+      <p>A proposta é consultar preço, comissão e outros dados disponíveis da oferta e salvar os produtos escolhidos no catálogo do Studio. A consulta com uma conta brasileira ainda será homologada.</p>
+    </section>
+  </main>
+  <footer>Achados de Mesa Content Studio</footer>
+</body>
+</html>
